@@ -76,9 +76,11 @@ npm run deploy
 2. Pages 项目 → Custom domains → Set up a domain。
 3. 把完整地址填进控制台的 `siteUrl`，提交推送，等自动构建。
 
-### GitHub Pages（备选）
+### 为什么没有 GitHub Pages
 
-`.github/workflows/deploy.yml` 已经写好，仓库 Settings → Pages → Source 选 `GitHub Actions` 即可发布。用 `https://<用户名>.github.io/<仓库名>/` 这种子路径时要在 `astro.config.mjs` 里加 `base: '/<仓库名>'`；用自定义域名时把域名写进 `public/CNAME`。两套部署不能共用同一个 `base` 配置，选一个。
+原来那个 `.github/workflows/deploy.yml` 已经删了。它每次 push 都会跑一遍，`npm ci` 和 `npm run build` 都能过，但 `actions/configure-pages` 会失败——仓库没开 Pages，而我们的发布走 Cloudflare，不需要它。留着只会往邮箱里塞失败通知。
+
+真要走 GitHub Pages 的话：重新加回那个 workflow，仓库 Settings → Pages → Source 选 `GitHub Actions`；项目页子路径还要在 `astro.config.mjs` 里加 `base: '/portfolio'`。两套部署不能共用同一份 `base` 配置。
 
 ## 上线前要补的
 
