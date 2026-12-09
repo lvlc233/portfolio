@@ -41,6 +41,10 @@ export type Work = {
   categories: string[];
   /** 首页「从这里开始」的推荐位，全站只标一件 */
   pick?: boolean;
+  /** 不走进详情页模板时，直接指定的地址（例如可交互的效果页） */
+  href?: string;
+  /** 尚未成形的占位条目：索引里照常出现，但不能点进详情 */
+  placeholder?: boolean;
   featured: boolean;
   order: number;
 };

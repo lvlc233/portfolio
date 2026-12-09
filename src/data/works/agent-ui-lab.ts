@@ -112,7 +112,7 @@ const work: Work = {
   ],
   categories: ['界面'],
   featured: true,
-  order: 2,
+  order: 3,
 };
 
 export default work;

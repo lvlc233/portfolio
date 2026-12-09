@@ -1,11 +1,11 @@
-﻿---
-import { works } from '../../data/works';
+---
+import { detailWorks } from '../../data/works';
 import type { GetStaticPaths } from 'astro';
 import Base from '../../layouts/Base.astro';
 import MediaFigure from '../../components/MediaFigure.astro';
 
 export const getStaticPaths = (async () => {
-  const list = works;
+  const list = detailWorks;
   return list.map((work, i) => ({
     params: { slug: work.slug },
     props: { work, next: list[(i + 1) % list.length] },

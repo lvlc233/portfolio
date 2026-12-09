@@ -55,7 +55,7 @@ const work: Work = {
   ],
   categories: ['产品'],
   featured: false,
-  order: 5,
+  order: 6,
 };
 
 export default work;

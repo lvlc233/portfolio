@@ -1,0 +1,245 @@
+﻿---
+import Base from '../layouts/Base.astro';
+import { workBySlug } from '../data/works';
+
+const work = workBySlug('frontend-effects')!;
+const letters = ['它', '凭', '什', '么', '长', '这', '样'];
+---
+
+<Base title={work.title} description={work.claim}>
+  <article class="relative z-10">
+    <header class="wrap pt-8 sm:pt-12">
+      <a href="/#index" class="mono no-underline transition-colors hover:text-ink">← 索引</a>
+
+      <div class="mt-8 border-t border-line pt-4">
+        <div class="mono flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
+          <p>{work.latin}</p>
+          <p>{work.year} / {work.status}</p>
+        </div>
+
+        <h1
+          class="mt-8 max-w-[17em] font-display text-[clamp(2.25rem,6vw,4.75rem)] font-bold leading-[0.98] tracking-[-0.05em]"
+          data-reveal
+        >
+          {work.claim}
+        </h1>
+
+        <p class="lede mt-8 max-w-[34em]" data-reveal style="--reveal-delay: 90ms">
+          {work.summary}
+        </p>
+      </div>
+    </header>
+
+    <!-- 01 磁吸 -->
+    <section class="wrap mt-20">
+      <div class="mono flex items-baseline justify-between border-t border-line pt-4">
+        <p>01 — 磁吸</p>
+        <p>指针靠近，元素被吸过去</p>
+      </div>
+      <div class="magnet-stage mt-8 flex h-[46vh] min-h-[320px] items-center justify-center border border-line bg-surface">
+        <button type="button" class="magnet" data-magnet>
+          <span class="mono mono-ink">靠近我</span>
+        </button>
+      </div>
+      <p class="body-muted mt-4 max-w-[38em]">
+        指针相对元素中心的偏移乘 0.22，再用 lerp 逼近，位移封顶 12px。超过这个距离，手指就会读成「按钮在躲」。
+      </p>
+    </section>
+
+    <!-- 02 逐字 -->
+    <section class="wrap mt-20">
+      <div class="mono flex items-baseline justify-between border-t border-line pt-4">
+        <p>02 — 逐字</p>
+        <p>悬停，字依次抬起来</p>
+      </div>
+      <div class="flex h-[36vh] min-h-[220px] items-center justify-center border border-line bg-surface">
+        <p class="letters font-display text-[clamp(2rem,6vw,4.5rem)] font-bold leading-none tracking-[-0.05em]">
+          {
+            letters.map((char, i) => (
+              <span class="letter" style={`--d: ${i * 30}ms`}>
+                {char}
+              </span>
+            ))
+          }
+        </p>
+      </div>
+      <p class="body-muted mt-4 max-w-[38em]">
+        每个字单独一层遮罩、独立延迟 30ms 抬起。延迟再大就读成卡顿；顺便说，这一条正是首页标题进场用的同一套。
+      </p>
+    </section>
+
+    <!-- 03 滚动描边 -->
+    <section class="wrap mt-20">
+      <div class="mono flex items-baseline justify-between border-t border-line pt-4">
+        <p>03 — 描边</p>
+        <p>滚动推进填充，90% 收手</p>
+      </div>
+      <div class="scroll-stage flex min-h-[60vh] items-center justify-center border border-line bg-surface">
+        <p class="scroll-word font-display text-[clamp(2.5rem,9vw,7rem)] font-bold leading-none tracking-[-0.055em]" data-scroll-fill>
+          <span class="stroke">凭什么长这样</span>
+          <span class="fill" aria-hidden="true">凭什么长这样</span>
+        </p>
+      </div>
+      <p class="body-muted mt-4 max-w-[38em]">
+        填充宽度由元素在视口里的进度决定，写到 CSS 变量里、每帧只改一个数；到 90% 停住，不把最后一个字卡在半空。
+      </p>
+    </section>
+
+    <section class="wrap mt-20 mb-4">
+      <div class="grid gap-10 border-t border-line pt-4 sm:grid-cols-2">
+        <div>
+          <p class="mono">取舍</p>
+          <ul class="mt-4 grid gap-3">
+            {work.judgment.map((block) => (
+              <li class="max-w-[34em] text-[0.9375rem] leading-[1.85] text-muted">
+                <span class="text-ink">{block.title}。</span>{block.body}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <p class="mono">边界</p>
+          <ul class="mt-4 grid gap-3">
+            {work.boundary.map((line) => (
+              <li class="max-w-[34em] text-[0.9375rem] leading-[1.85] text-muted">{line}</li>
+            ))}
+          </ul>
+          <p class="mono mt-8">
+            系统开了减少动态时，这三个效果都直接落到最终状态，不播动画。
+          </p>
+        </div>
+      </div>
+    </section>
+  </article>
+</Base>
+
+<script>
+  function initLab() {
+    const stage = document.querySelector<HTMLElement>('.magnet-stage');
+    const magnet = document.querySelector<HTMLElement>('[data-magnet]');
+    if (stage && magnet && magnet.dataset.bound !== '1') {
+      magnet.dataset.bound = '1';
+      const max = 12;
+      let targetX = 0;
+      let targetY = 0;
+      let x = 0;
+      let y = 0;
+      let raf = 0;
+
+      const tick = () => {
+        x += (targetX - x) * 0.18;
+        y += (targetY - y) * 0.18;
+        magnet.style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px)`;
+        raf = Math.abs(targetX - x) > 0.1 || Math.abs(targetY - y) > 0.1 ? requestAnimationFrame(tick) : 0;
+      };
+
+      stage.addEventListener('pointermove', (event) => {
+        const rect = magnet.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        targetX = Math.max(-max, Math.min(max, (event.clientX - cx) * 0.22));
+        targetY = Math.max(-max, Math.min(max, (event.clientY - cy) * 0.22));
+        if (!raf) raf = requestAnimationFrame(tick);
+      });
+
+      stage.addEventListener('pointerleave', () => {
+        targetX = 0;
+        targetY = 0;
+        if (!raf) raf = requestAnimationFrame(tick);
+      });
+    }
+
+    const word = document.querySelector<HTMLElement>('[data-scroll-fill]');
+    if (word && word.dataset.bound !== '1') {
+      word.dataset.bound = '1';
+      let ticking = false;
+
+      const update = () => {
+        ticking = false;
+        const rect = word.getBoundingClientRect();
+        const span = window.innerHeight + rect.height;
+        const passed = window.innerHeight - rect.top;
+        const raw = Math.max(0, Math.min(1, passed / span));
+        const value = Math.min(0.9, raw / 0.9);
+        word.style.setProperty('--p', value.toFixed(3));
+      };
+
+      const onScroll = () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(update);
+      };
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      update();
+    }
+  }
+
+  initLab();
+  document.addEventListener('astro:page-load', initLab);
+</script>
+
+<style>
+  .magnet {
+    width: 9rem;
+    height: 9rem;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background-color: var(--bg);
+    display: grid;
+    place-items: center;
+    transition: border-color 240ms ease, box-shadow 240ms ease;
+    will-change: transform;
+  }
+
+  .magnet:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 8px color-mix(in srgb, var(--accent) 12%, transparent);
+  }
+
+  .letters {
+    display: flex;
+    overflow: hidden;
+  }
+
+  .letter {
+    display: inline-block;
+    transform: translateY(115%);
+    transition: transform 620ms cubic-bezier(0.16, 0.9, 0.24, 1);
+    transition-delay: var(--d);
+  }
+
+  .letters:hover .letter,
+  .letters:focus-within .letter {
+    transform: none;
+  }
+
+  .scroll-word {
+    position: relative;
+    --p: 0;
+  }
+
+  .scroll-word .stroke {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--line-strong);
+  }
+
+  .scroll-word .fill {
+    position: absolute;
+    inset: 0;
+    color: var(--ink);
+    clip-path: inset(0 calc(100% - (var(--p) * 100%)) 0 0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .letter {
+      transform: none;
+      transition: none;
+    }
+
+    .scroll-word .fill {
+      clip-path: none;
+    }
+  }
+</style>

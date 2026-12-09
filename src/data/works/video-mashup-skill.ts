@@ -54,7 +54,7 @@ const work: Work = {
   ],
   categories: ['生成'],
   featured: false,
-  order: 6,
+  order: 7,
 };
 
 export default work;
