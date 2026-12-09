@@ -47,21 +47,32 @@ npm run preview    # 预览 dist
 
 ## 部署
 
-### Cloudflare Pages（推荐）
+线上地址：**https://lxz-portfolio.pages.dev**
+Cloudflare Pages 项目名 `lxz-portfolio`，走 Direct Upload——构建产物从本机上传，不是 Cloudflare 从 GitHub 自己构建。
 
-1. 把仓库推到 GitHub。
-2. Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git，选这个仓库。
-3. 构建配置：Framework preset `Astro`，Build command `npm run build`，Build output directory `dist`。
-4. 保存后每次 push 到主分支自动部署，先拿到 `*.pages.dev` 地址。
-5. 有自己的域名：项目 → Custom domains → Set up a domain，按提示加 DNS 记录；再把完整地址填进控制台的 `siteUrl`，重新部署一次。
+### 发布新内容
 
-### GitHub Pages
+```powershell
+$env:CLOUDFLARE_API_TOKEN = "<token>"
+$env:CLOUDFLARE_ACCOUNT_ID  = "<account id>"
+npm run deploy
+```
 
-`.github/workflows/deploy.yml` 已经写好。仓库 Settings → Pages → Source 选 `GitHub Actions`，push 到 `main` 即可发布。
+`npm run deploy` 就是 `astro build` + `wrangler pages deploy dist --project-name lxz-portfolio --branch main`。用 `wrangler login` 走浏览器授权也行，但本机没有浏览器，用 token 更省事。
 
-如果用 `https://<用户名>.github.io/<仓库名>/` 这种项目页地址，需要在 `astro.config.mjs` 里加 `base: '/<仓库名>'`；用 `<用户名>.github.io` 仓库或自定义域名则不需要。
+### 让 push 自动部署
 
-用自定义域名时，把域名写进 `public/CNAME`（一行，不带 `https://`），控制台里的 `siteUrl` 填同一个地址。
+Cloudflare Pages 项目 → Settings → Build & deployments → 连上 GitHub 仓库，构建命令 `npm run build`，输出目录 `dist`，主分支 `main`。连上之后就不用再手动传了，Direct Upload 可以被它取代。
+
+### 自定义域名
+
+1. 在 Cloudflare 里给域名加 DNS 记录（CNAME 指向 `lxz-portfolio.pages.dev`）。
+2. Pages 项目 → Custom domains → Set up a domain。
+3. 把完整地址填进控制台的 `siteUrl`，再 `npm run deploy`。
+
+### GitHub Pages（备选）
+
+`.github/workflows/deploy.yml` 已经写好，仓库 Settings → Pages → Source 选 `GitHub Actions` 即可发布。用 `https://<用户名>.github.io/<仓库名>/` 这种子路径时要在 `astro.config.mjs` 里加 `base: '/<仓库名>'`；用自定义域名时把域名写进 `public/CNAME`。两套部署不能共用同一个 `base` 配置，选一个。
 
 ## 上线前要补的
 
