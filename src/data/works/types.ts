@@ -37,6 +37,10 @@ export type Work = {
   process: Block[];
   /** 边界层：1–3 条，写没做好的地方 */
   boundary: string[];
+  /** 分类维度：首页按类聚焦用 */
+  categories: string[];
+  /** 首页「从这里开始」的推荐位，全站只标一件 */
+  pick?: boolean;
   featured: boolean;
   order: number;
 };

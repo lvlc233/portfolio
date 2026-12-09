@@ -1,4 +1,4 @@
-import type { Work } from './types';
+﻿import type { Work } from './types';
 
 const work: Work = {
   slug: 'non-linear-conversation',
@@ -110,6 +110,8 @@ const work: Work = {
     '320×400 这类短窗里，画布适配把输入按钮压到约 34px，触控尺寸没解决；真机软键盘、触屏选区和屏幕阅读器都没验收。',
     '执行内核已在 2026-11-05 迁到独立仓库，这件作品保留画布、非线性逻辑、通用宿主接入和界面测试，不再承载完整的 Agent 循环与权限执行。',
   ],
+  categories: ['产品', '界面'],
+  pick: true,
   featured: true,
   order: 1,
 };

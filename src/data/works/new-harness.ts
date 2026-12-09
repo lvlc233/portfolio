@@ -1,4 +1,4 @@
-import type { Work } from './types';
+﻿import type { Work } from './types';
 
 const work: Work = {
   slug: 'new-harness',
@@ -59,6 +59,7 @@ const work: Work = {
     '后端没暴露的操作，界面上就不存在：单条会话改名与删除、轮次重试、终端、设置写入都还没有。',
     '三个壳里 TUI 仍是半客户端，自己在本进程写 session，它消费同一套 capability 事实，却不进壳候选那条路。',
   ],
+  categories: ['产品'],
   featured: true,
   order: 3,
 };

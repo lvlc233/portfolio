@@ -2,18 +2,20 @@
 import { site } from '../data/site';
 ---
 
-<header class="sticky top-0 z-50 border-b border-line bg-bg/80 backdrop-blur-md">
+<header class="sticky top-0 z-50 border-b border-line/70 bg-bg/72 backdrop-blur-md">
   <div class="wrap flex h-14 items-center justify-between gap-6">
-    <a href="/" class="flex items-baseline gap-3 no-underline">
-      <span class="font-display text-[0.875rem] font-semibold tracking-[-0.02em] text-ink">
+    <a href="/" class="group flex items-baseline gap-3 no-underline">
+      <span class="font-display text-[0.9375rem] font-bold tracking-[-0.03em] text-ink">
         {site.name}
       </span>
-      <span class="mono hidden sm:inline">{site.latin} / 2026</span>
+      <span class="mono transition-colors group-hover:text-ink">{site.latin}</span>
     </a>
 
-    <nav aria-label="主导航" class="flex items-center gap-5 sm:gap-7">
-      <a href="/#works" class="mono no-underline transition-colors hover:text-ink">作品</a>
-      <a href="/#all" class="hidden no-underline transition-colors hover:text-ink sm:inline mono">全部</a>
+    <nav aria-label="主导航" class="flex items-center gap-6 sm:gap-8">
+      <a href="/#index" class="mono no-underline transition-colors hover:text-ink">索引</a>
+      <a href="/#stance" class="mono hidden no-underline transition-colors hover:text-ink sm:inline">
+        判断
+      </a>
       <a href={`mailto:${site.email}`} class="mono no-underline transition-colors hover:text-ink">联系</a>
     </nav>
   </div>

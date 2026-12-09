@@ -1,4 +1,4 @@
-import type { Work } from './types';
+﻿import type { Work } from './types';
 
 const work: Work = {
   slug: 'noetikos',
@@ -53,6 +53,7 @@ const work: Work = {
     'AI 层是接口不是实现：AIProcessor 抽象出想法解析、日报生成、实验规划三个方法，实际挂的是 PlaceholderAIProcessor，产出的 memory 里直接写着「AI 处理模块尚未实现」。',
     '存储模块的收口没做完：file.py 里用到的 StorageError、IdeaModel、Optional 都没有导入，附件参数按 TypedDict 声明成单个对象却按列表迭代，文件头还混进一行用不上的 curses 导入，完整的保存流程现在跑不通一遍。',
   ],
+  categories: ['产品'],
   featured: false,
   order: 4,
 };

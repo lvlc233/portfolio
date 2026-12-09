@@ -1,6 +1,6 @@
-# 作品集 v2
+# 作品集
 
-Astro 静态站。首页是主张与作品，作品页是一条可选的深度轴（结论 / 判断 / 流程），不是长文。
+Astro 静态站。首页是「门厅 + 索引」：先给主张，再给一张可聚焦的目录（悬停出预览、按类聚焦），不是一次把所有作品摊开。点进作品才是一条可选的深度轴（结论 / 判断 / 流程）。
 
 ```
 src/
@@ -10,13 +10,13 @@ src/
 │   └── works/
 │       ├── types.ts         Work 类型定义（唯一的字段契约）
 │       ├── index.ts         汇总与排序
-│       └── <slug>.ts        每件作品一个文件
-├── components/              WorkSlide / MediaFigure / SiteHeader / SiteFooter
-├── layouts/Base.astro
+│       └── <slug>.ts        每件作品一个文件（categories 决定归类，pick 标「从这里开始」）
+├── components/              MediaFigure / SiteHeader / SiteFooter
+├── layouts/Base.astro       ClientRouter、颗粒与暗角、滚动进场、顶部进度条
 ├── pages/
-│   ├── index.astro          首页
-│   └── work/[slug].astro    作品页（三层深度面板）
-└── styles/global.css        颜色令牌、字体、排版原语
+│   ├── index.astro          首页：主张 + 索引 + 判断 + 联系
+│   └── work/[slug].astro    作品页（三层深度面板，吸顶切换）
+└── styles/global.css        颜色令牌、字体、排版原语、动效
 public/media/<slug>/         作品截图（WebP）
 assets/                      素材源与 MANIFEST.md（不参与构建）
 ```

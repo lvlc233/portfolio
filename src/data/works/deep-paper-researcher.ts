@@ -1,4 +1,4 @@
-import type { Work } from './types';
+﻿import type { Work } from './types';
 
 const work: Work = {
   slug: 'deep-paper-researcher',
@@ -53,6 +53,7 @@ const work: Work = {
     'Agent 层只有骨架：子主题是拼字符串拼出来的，检索返回的是 arxiv 假条目，报告是把模板填满；公共工具里的论文读取与 arxiv 搜索还只回 TODO 文本。',
     'Job 的进度是假的：SSE 里五段 progress 由定时 sleep 推出来，前端看到的百分比不对应任何真实解析步骤。',
   ],
+  categories: ['产品'],
   featured: false,
   order: 5,
 };

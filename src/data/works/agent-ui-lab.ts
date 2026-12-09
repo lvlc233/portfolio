@@ -1,4 +1,4 @@
-import type { Work } from './types';
+﻿import type { Work } from './types';
 
 const work: Work = {
   slug: 'agent-ui-lab',
@@ -110,6 +110,7 @@ const work: Work = {
     '窄屏预览只是容器宽度，软键盘、触屏和屏幕阅读器都未验收。',
     '组件快照不自动同步产品，主产品的全部菜单也还没迁到 Radix，这一页的交互不能直接当成产品现状。',
   ],
+  categories: ['界面'],
   featured: true,
   order: 2,
 };

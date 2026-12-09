@@ -1,86 +1,139 @@
 ---
 import Base from '../layouts/Base.astro';
-import WorkSlide from '../components/WorkSlide.astro';
-import { featured, archive, works } from '../data/works';
+import { works } from '../data/works';
 import { site } from '../data/site';
+
+const categories = ['产品', '界面', '生成'];
+const counts = Object.fromEntries(
+  categories.map((cat) => [cat, works.filter((w) => w.categories.includes(cat)).length]),
+);
 ---
 
 <Base>
-  <section class="wrap flex min-h-[76svh] flex-col justify-between pt-14 pb-8 sm:pt-20">
-    <div class="flex flex-wrap items-baseline justify-between gap-3">
-      <p class="mono">Portfolio — 2026</p>
-      <p class="mono">{site.name} / {site.location}</p>
+  <section class="wrap relative z-10 flex min-h-[86svh] flex-col justify-between pt-10 pb-6 sm:pt-14">
+    <div class="mono flex flex-wrap items-baseline justify-between gap-3">
+      <span>Portfolio — 2026</span>
+      <span>{site.name} / {site.location}</span>
     </div>
 
-    <div class="mt-16 sm:mt-24">
-      <h1 class="hero-title max-w-[13em]">{site.claim}</h1>
-      <div class="mt-12 grid gap-8 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:gap-16">
-        <p class="lede max-w-[26em]">
-          每个界面、每个 Agent 的运行方式，我都先问它凭什么成立，再动手。下面三件东西，和它们各自凭什么。
+    <div class="mt-auto pt-12 sm:mt-20 sm:pt-0">
+      <h1 class="hero-title">
+        <span class="mask-line"><span style="--line-delay: 60ms">它凭什么</span></span>
+        <span class="mask-line"><span style="--line-delay: 210ms">长这样</span></span>
+      </h1>
+
+      <div class="mt-10 grid gap-6 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] md:gap-16">
+        <p class="lede max-w-[24em]" data-reveal style="--reveal-delay: 520ms">
+          每个界面、每个 Agent 的运行方式，我都先问它凭什么成立，再动手。
         </p>
-        <p class="body-muted max-w-[26em]">
-          做 Agent 运行时、交互层和上下文。转过来之前写 Java 后端，转过来之后做的都是把模型能力放回人可以判断的位置上。
+        <p class="body-muted max-w-[26em]" data-reveal style="--reveal-delay: 620ms">
+          下面不是一张一次摊开的长页：先看索引，按类聚焦，再决定进哪一件。
         </p>
       </div>
     </div>
 
-    <div class="mt-20 flex flex-wrap items-baseline justify-between gap-4 border-t border-line pt-4">
-      <p class="mono">{String(works.length).padStart(2, '0')} 件作品 · 3 条判断</p>
-      <a href="#works" class="mono text-ink no-underline transition-colors hover:text-accent">
-        ↓ 往下看
+    <div class="mono mt-16 flex items-end justify-between gap-4 border-t border-line pt-4">
+      <span>{String(works.length).padStart(2, '0')} 件作品 · 03 条判断</span>
+      <a href="#index" class="group inline-flex items-center gap-2 text-ink no-underline">
+        <span>索引</span>
+        <span class="inline-block h-6 w-px bg-line-strong transition-colors group-hover:bg-accent"></span>
       </a>
     </div>
   </section>
 
-  <div id="works">
-    {featured.map((work, index) => <WorkSlide work={work} index={index} />)}
-  </div>
-
-  <section id="stance" class="wrap pt-20 sm:pt-28">
-    <div class="flex flex-wrap items-baseline justify-between gap-3 border-t border-line pt-4">
-      <p class="mono">Stance — 三条判断</p>
-      <p class="mono">每条都指向一件作品</p>
+  <section id="index" class="wrap relative z-10 pt-20 sm:pt-28">
+    <div class="flex flex-wrap items-baseline justify-between gap-4 border-t border-line pt-4">
+      <p class="mono">Index — {String(works.length).padStart(2, '0')}</p>
+      <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="按类聚焦">
+        <button type="button" class="filter-btn is-on" data-filter="all">
+          全部<span class="ml-1.5 opacity-40">{works.length}</span>
+        </button>
+        {
+          categories.map((cat) => (
+            <button type="button" class="filter-btn" data-filter={cat}>
+              {cat}
+              <span class="ml-1.5 opacity-40">{counts[cat]}</span>
+            </button>
+          ))
+        }
+      </div>
     </div>
 
-    <ol class="mt-10">
+    <ul class="mt-1">
+      {
+        works.map((work, i) => (
+          <li
+            class="index-row border-t border-line"
+            data-cats={work.categories.join(' ')}
+            data-img={work.evidence[0]?.src ?? ''}
+          >
+            <a
+              href={`/work/${work.slug}/`}
+              class="group grid grid-cols-[2.5rem_minmax(0,1fr)] items-baseline gap-x-4 gap-y-3 py-6 no-underline sm:grid-cols-[4.5rem_minmax(0,1fr)_auto] sm:gap-x-8 sm:py-8"
+            >
+              <span class="mono pt-1">{String(i + 1).padStart(2, '0')}</span>
+
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                  <h2 class="index-title transition-transform duration-500 ease-out group-hover:translate-x-2 group-hover:text-accent">
+                    {work.title}
+                  </h2>
+                  {work.pick && <span class="mono text-accent">从这里开始</span>}
+                </div>
+                <p class="mt-2 max-w-[44em] text-[0.875rem] leading-relaxed text-muted">
+                  {work.claim}
+                </p>
+              </div>
+
+              <div class="mono col-start-2 flex flex-wrap items-baseline gap-x-3 gap-y-1 sm:col-start-3 sm:justify-end">
+                <span>{work.year}</span>
+                <span class="text-line-strong">/</span>
+                <span>{work.categories.join(' · ')}</span>
+              </div>
+
+              {
+                work.evidence[0] && (
+                  <div class="col-start-2 mt-2 sm:hidden">
+                    <img
+                      src={work.evidence[0].src}
+                      alt={work.evidence[0].alt}
+                      loading="lazy"
+                      decoding="async"
+                      class="w-full border border-line"
+                    />
+                  </div>
+                )
+              }
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="border-t border-line"></div>
+  </section>
+
+  <section id="stance" class="wrap relative z-10 pt-20 sm:pt-28">
+    <div class="mono flex flex-wrap items-baseline justify-between gap-3 border-t border-line pt-4">
+      <p>Stance — 三条判断</p>
+      <p>每条都指向一件作品</p>
+    </div>
+
+    <ol class="mt-2">
       {
         site.stances.map((stance, i) => (
-          <li class="border-t border-line py-8 sm:py-10">
-            <a href={`/work/${stance.slug}/`} class="group grid gap-4 no-underline md:grid-cols-[3rem_minmax(0,1.6fr)_minmax(0,1fr)] md:gap-10">
-              <span class="mono pt-1.5">{String(i + 1).padStart(2, '0')}</span>
-              <h2 class="claim max-w-[18em] text-[clamp(1.375rem,2.6vw,2rem)] transition-colors group-hover:text-accent">
-                {stance.title}
-              </h2>
-              <div>
-                <p class="body-muted max-w-[28em]">{stance.body}</p>
-                <p class="mono mt-4">{stance.label} →</p>
-              </div>
-            </a>
-          </li>
-        ))
-      }
-    </ol>
-    <div class="border-t border-line"></div>
-  </section>
-
-  <section id="all" class="wrap pt-20 sm:pt-28">
-    <div class="flex flex-wrap items-baseline justify-between gap-3 border-t border-line pt-4">
-      <p class="mono">Archive — 其余作品</p>
-      <p class="mono">没有截图的只讲机制</p>
-    </div>
-
-    <ol class="mt-6">
-      {
-        archive.map((work) => (
           <li class="border-t border-line">
-            <a href={`/work/${work.slug}/`} class="group grid gap-2 py-6 no-underline sm:grid-cols-[1fr_auto] sm:items-baseline sm:gap-8">
-              <div class="min-w-0">
-                <p class="font-display text-[1.0625rem] font-semibold tracking-[-0.02em] text-ink transition-colors group-hover:text-accent">
-                  {work.title}
-                </p>
-                <p class="mt-1 truncate text-[0.8125rem] text-muted">{work.claim}</p>
+            <a
+              href={`/work/${stance.slug}/`}
+              class="group grid gap-3 py-7 no-underline md:grid-cols-[4.5rem_minmax(0,1.6fr)_minmax(0,1fr)] md:items-baseline md:gap-8"
+            >
+              <span class="mono">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="index-title text-[clamp(1.375rem,2.6vw,2rem)] transition-colors group-hover:text-accent">
+                {stance.title}
+              </h3>
+              <div>
+                <p class="body-muted max-w-[30em]">{stance.body}</p>
+                <p class="mono mt-3">{stance.label} →</p>
               </div>
-              <p class="mono sm:text-right">{work.year} · {work.status}</p>
             </a>
           </li>
         ))
@@ -89,18 +142,168 @@ import { site } from '../data/site';
     <div class="border-t border-line"></div>
   </section>
 
-  <section class="wrap pt-20 sm:pt-28">
+  <section class="wrap relative z-10 pt-20 sm:pt-28">
     <div class="border-t border-line pt-4">
       <p class="mono">Contact</p>
-      <p class="mt-6 max-w-[13em] font-display text-[clamp(1.5rem,3.4vw,2.5rem)] font-semibold leading-[1.1] tracking-[-0.03em]">
+      <p class="mt-8 max-w-[16em] font-display text-[clamp(1.75rem,4vw,3rem)] font-bold leading-[1.05] tracking-[-0.04em]">
         想聊其中哪一件，直接写信。
       </p>
       <a
         href={`mailto:${site.email}`}
-        class="mt-8 inline-block font-display text-[clamp(1.125rem,2.4vw,1.75rem)] tracking-[-0.02em] text-ink no-underline transition-colors hover:text-accent"
+        class="mt-8 inline-block font-display text-[clamp(1.125rem,2.2vw,1.625rem)] tracking-[-0.02em] text-ink no-underline transition-colors hover:text-accent"
       >
         {site.email}
       </a>
     </div>
   </section>
+
+  <div id="preview" aria-hidden="true" class="preview-card">
+    <img id="preview-img" alt="" />
+  </div>
 </Base>
+
+<script>
+  function initIndex() {
+    const listRoot = document.querySelector<HTMLElement>('#index ul');
+    if (listRoot?.dataset.inited === '1') return;
+    if (listRoot) listRoot.dataset.inited = '1';
+
+    const rows = Array.from(document.querySelectorAll<HTMLElement>('.index-row'));
+    const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.filter-btn'));
+    const preview = document.getElementById('preview');
+    const previewImg = document.getElementById('preview-img') as HTMLImageElement | null;
+    if (!rows.length) return;
+
+    /* 按类聚焦：不重排，让非本类退到后面，保留版式与位置感 */
+    function applyFilter(category: string) {
+      for (const row of rows) {
+        const matched =
+          category === 'all' || (row.dataset.cats ?? '').split(' ').includes(category);
+        row.classList.toggle('is-dim', !matched);
+        row.style.pointerEvents = matched ? '' : 'none';
+      }
+      for (const button of buttons) {
+        button.classList.toggle('is-on', button.dataset.filter === category);
+      }
+    }
+
+    for (const button of buttons) {
+      button.addEventListener('click', () => applyFilter(button.dataset.filter ?? 'all'));
+    }
+
+    /* 悬停预览：图片跟着指针，带一点阻尼 */
+    if (preview && previewImg && matchMedia('(hover: hover)').matches) {
+      let targetX = 0;
+      let targetY = 0;
+      let currentX = 0;
+      let currentY = 0;
+      let raf = 0;
+      let visible = false;
+
+      const tick = () => {
+        currentX += (targetX - currentX) * 0.16;
+        currentY += (targetY - currentY) * 0.16;
+        preview.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) translate(-50%, -50%)`;
+        raf = visible ? requestAnimationFrame(tick) : 0;
+      };
+
+      const show = (src: string) => {
+        if (!src) return;
+        previewImg.src = src;
+        preview.classList.add('is-on');
+        visible = true;
+        if (!raf) raf = requestAnimationFrame(tick);
+      };
+
+      const hide = () => {
+        preview.classList.remove('is-on');
+        visible = false;
+      };
+
+      for (const row of rows) {
+        const src = row.dataset.img ?? '';
+        row.addEventListener('mouseenter', (event) => {
+          const e = event as MouseEvent;
+          currentX = targetX = e.clientX;
+          currentY = targetY = e.clientY;
+          show(src);
+        });
+        row.addEventListener('mouseleave', hide);
+      }
+
+      document.addEventListener('mousemove', (event) => {
+        targetX = event.clientX;
+        targetY = event.clientY;
+        if (visible && !raf) raf = requestAnimationFrame(tick);
+      });
+    }
+  }
+
+  initIndex();
+  document.addEventListener('astro:page-load', initIndex);
+</script>
+
+<style>
+  .filter-btn {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 0.4rem 0.7rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    transition: color 200ms ease, border-color 200ms ease, background-color 200ms ease;
+  }
+
+  .filter-btn:hover {
+    color: var(--ink);
+  }
+
+  .filter-btn.is-on {
+    color: var(--ink);
+    border-color: var(--line-strong);
+    background-color: color-mix(in srgb, var(--surface) 70%, transparent);
+  }
+
+  :global(.index-row) {
+    transition: opacity 420ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      filter 420ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  :global(.index-row.is-dim) {
+    opacity: 0.16;
+    filter: saturate(0.2);
+  }
+
+  .preview-card {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 40;
+    width: min(38vw, 34rem);
+    pointer-events: none;
+    opacity: 0;
+    scale: 0.96;
+    transition: opacity 260ms ease, scale 360ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    will-change: transform, opacity;
+  }
+
+  .preview-card.is-on {
+    opacity: 1;
+    scale: 1;
+  }
+
+  .preview-card img {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line-strong);
+    box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.75);
+  }
+
+  @media (max-width: 640px) {
+    .preview-card {
+      display: none;
+    }
+  }
+</style>

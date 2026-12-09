@@ -1,4 +1,4 @@
-import type { Work } from './types';
+﻿import type { Work } from './types';
 
 const work: Work = {
   slug: 'video-mashup-skill',
@@ -52,6 +52,7 @@ const work: Work = {
   boundary: [
     '一个具体特效始终没复刻出来：同一条参考视频改了六版，从飞入加白闪，到按场景切点重排底部滚动轨道，再到按实时位置计算起飞点，最后一版看上去仍然不像。',
   ],
+  categories: ['生成'],
   featured: false,
   order: 6,
 };
