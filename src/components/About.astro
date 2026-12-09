@@ -53,12 +53,10 @@ const stack = [
               {site.email}
             </a>
             {
-              site.github ? (
+              site.github && (
                 <a href={site.github} class="text-ink no-underline hover:text-accent" rel="noopener">
                   GitHub
                 </a>
-              ) : (
-                <span class="text-muted">GitHub 链接待补充</span>
               )
             }
           </dd>

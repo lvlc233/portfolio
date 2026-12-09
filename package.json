@@ -7,7 +7,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "admin": "node scripts/admin.mjs"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.2.6",

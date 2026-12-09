@@ -12,7 +12,9 @@ interface Props {
 const { title, description } = Astro.props;
 const fullTitle = title ? `${title} — ${site.name}` : site.title;
 const desc = description ?? site.description;
-const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+// 域名优先取控制台里填的 siteUrl，这样改完不用重启 dev server
+const baseUrl = site.siteUrl || Astro.site?.href;
+const canonical = baseUrl ? new URL(Astro.url.pathname, baseUrl).href : undefined;
 ---
 
 <!doctype html>
