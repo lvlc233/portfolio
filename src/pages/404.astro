@@ -1,0 +1,16 @@
+﻿---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="页面不存在">
+  <section class="wrap flex min-h-[60svh] flex-col justify-center pt-24 pb-16">
+    <p class="mono">404</p>
+    <h1 class="mt-6 font-display text-[clamp(2rem,6vw,3.5rem)] font-semibold tracking-[-0.04em]">
+      这里没有东西。
+    </h1>
+    <p class="body-muted mt-4 max-w-[24em]">链接可能过期了，或者这个页面还没写。</p>
+    <a href="/" class="mono mt-10 inline-block text-ink no-underline transition-colors hover:text-accent">
+      ← 回首页
+    </a>
+  </section>
+</Base>

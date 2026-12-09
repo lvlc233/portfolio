@@ -1,0 +1,29 @@
+---
+import { mediaSizes } from '../data/media';
+
+interface Props {
+  src: string;
+  alt: string;
+  caption?: string;
+  eager?: boolean;
+}
+
+const { src, alt, caption, eager = false } = Astro.props;
+const size = mediaSizes[src];
+---
+
+<figure class="m-0">
+  <div class="media-frame">
+    <img
+      src={src}
+      alt={alt}
+      width={size?.[0]}
+      height={size?.[1]}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+      fetchpriority={eager ? 'high' : 'auto'}
+      class="w-full"
+    />
+  </div>
+  {caption && <figcaption class="mono mt-3">{caption}</figcaption>}
+</figure>

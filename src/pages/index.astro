@@ -1,0 +1,106 @@
+---
+import Base from '../layouts/Base.astro';
+import WorkSlide from '../components/WorkSlide.astro';
+import { featured, archive, works } from '../data/works';
+import { site } from '../data/site';
+---
+
+<Base>
+  <section class="wrap flex min-h-[76svh] flex-col justify-between pt-14 pb-8 sm:pt-20">
+    <div class="flex flex-wrap items-baseline justify-between gap-3">
+      <p class="mono">Portfolio — 2026</p>
+      <p class="mono">{site.name} / {site.location}</p>
+    </div>
+
+    <div class="mt-16 sm:mt-24">
+      <h1 class="hero-title max-w-[13em]">{site.claim}</h1>
+      <div class="mt-12 grid gap-8 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:gap-16">
+        <p class="lede max-w-[26em]">
+          每个界面、每个 Agent 的运行方式，我都先问它凭什么成立，再动手。下面三件东西，和它们各自凭什么。
+        </p>
+        <p class="body-muted max-w-[26em]">
+          做 Agent 运行时、交互层和上下文。转过来之前写 Java 后端，转过来之后做的都是把模型能力放回人可以判断的位置上。
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-20 flex flex-wrap items-baseline justify-between gap-4 border-t border-line pt-4">
+      <p class="mono">{String(works.length).padStart(2, '0')} 件作品 · 3 条判断</p>
+      <a href="#works" class="mono text-ink no-underline transition-colors hover:text-accent">
+        ↓ 往下看
+      </a>
+    </div>
+  </section>
+
+  <div id="works">
+    {featured.map((work, index) => <WorkSlide work={work} index={index} />)}
+  </div>
+
+  <section id="stance" class="wrap pt-20 sm:pt-28">
+    <div class="flex flex-wrap items-baseline justify-between gap-3 border-t border-line pt-4">
+      <p class="mono">Stance — 三条判断</p>
+      <p class="mono">每条都指向一件作品</p>
+    </div>
+
+    <ol class="mt-10">
+      {
+        site.stances.map((stance, i) => (
+          <li class="border-t border-line py-8 sm:py-10">
+            <a href={`/work/${stance.slug}/`} class="group grid gap-4 no-underline md:grid-cols-[3rem_minmax(0,1.6fr)_minmax(0,1fr)] md:gap-10">
+              <span class="mono pt-1.5">{String(i + 1).padStart(2, '0')}</span>
+              <h2 class="claim max-w-[18em] text-[clamp(1.375rem,2.6vw,2rem)] transition-colors group-hover:text-accent">
+                {stance.title}
+              </h2>
+              <div>
+                <p class="body-muted max-w-[28em]">{stance.body}</p>
+                <p class="mono mt-4">{stance.label} →</p>
+              </div>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+    <div class="border-t border-line"></div>
+  </section>
+
+  <section id="all" class="wrap pt-20 sm:pt-28">
+    <div class="flex flex-wrap items-baseline justify-between gap-3 border-t border-line pt-4">
+      <p class="mono">Archive — 其余作品</p>
+      <p class="mono">没有截图的只讲机制</p>
+    </div>
+
+    <ol class="mt-6">
+      {
+        archive.map((work) => (
+          <li class="border-t border-line">
+            <a href={`/work/${work.slug}/`} class="group grid gap-2 py-6 no-underline sm:grid-cols-[1fr_auto] sm:items-baseline sm:gap-8">
+              <div class="min-w-0">
+                <p class="font-display text-[1.0625rem] font-semibold tracking-[-0.02em] text-ink transition-colors group-hover:text-accent">
+                  {work.title}
+                </p>
+                <p class="mt-1 truncate text-[0.8125rem] text-muted">{work.claim}</p>
+              </div>
+              <p class="mono sm:text-right">{work.year} · {work.status}</p>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+    <div class="border-t border-line"></div>
+  </section>
+
+  <section class="wrap pt-20 sm:pt-28">
+    <div class="border-t border-line pt-4">
+      <p class="mono">Contact</p>
+      <p class="mt-6 max-w-[13em] font-display text-[clamp(1.5rem,3.4vw,2.5rem)] font-semibold leading-[1.1] tracking-[-0.03em]">
+        想聊其中哪一件，直接写信。
+      </p>
+      <a
+        href={`mailto:${site.email}`}
+        class="mt-8 inline-block font-display text-[clamp(1.125rem,2.4vw,1.75rem)] tracking-[-0.02em] text-ink no-underline transition-colors hover:text-accent"
+      >
+        {site.email}
+      </a>
+    </div>
+  </section>
+</Base>
