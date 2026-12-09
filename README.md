@@ -44,12 +44,15 @@ npm run preview
 
 ## 部署
 
-Cloudflare Pages：连接仓库，Framework preset `Astro`，Build command `npm run build`，输出目录 `dist`。
+线上走 Cloudflare Pages，项目 `lxz-portfolio`，已接 GitHub 仓库 `lvlc233/portfolio`。
 
-GitHub Pages：`.github/workflows/deploy.yml` 已就绪，仓库 Settings → Pages → Source 选 `GitHub Actions`。用 `/<仓库名>/` 这种项目页地址时，需要在 `astro.config.mjs` 里加 `base`。
+- 生产地址：<https://lxz-portfolio.pages.dev>（构建命令 `npm run build`，输出 `dist`）
+- 推 `main` → 自动构建上线；推其他分支 → 生成该分支的预览地址 `<分支名>.lxz-portfolio.pages.dev`，不覆盖生产
+- 不想走 Git 也可以直接传产物：`npx wrangler pages deploy dist --project-name lxz-portfolio --branch main`（需要 `CLOUDFLARE_API_TOKEN`）
+
+仓库里不放 GitHub Pages 的 workflow：它会在每次 push 时跑一遍然后失败，只会往邮箱里塞失败通知。
 
 ## 上线前要补的
 
-- `astro.config.mjs` 的 `site`（绑域名后写，canonical 与 og:url 才会输出）。
 - New Harness 的正式截图：现在首页第三件是「没有截图，只讲机制」，补图后把图放进 `public/media/new-harness/`，填进 `evidence` 即可。
 - `assets/MANIFEST.md` 里登记了一个未转码的 `continuous-camera.webm`，本机没有 ffmpeg；要放录制视频，先在别的机器转成 mp4。
