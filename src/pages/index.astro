@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import WorkList from '../components/WorkList.astro';
+import Thinking from '../components/Thinking.astro';
+import About from '../components/About.astro';
+
+const projects = (await getCollection('projects')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+<BaseLayout>
+  <Hero />
+
+  <section id="works" class="wrap scroll-mt-20 py-16 sm:py-20">
+    <SectionHeader
+      index="01"
+      label="Selected Works"
+      title="做出来的东西"
+      lead="挑了几个能讲清楚的项目。每个都写了为什么做、怎么做的、哪里还没做好。"
+    />
+    <WorkList projects={projects} />
+  </section>
+
+  <Thinking />
+  <About />
+</BaseLayout>

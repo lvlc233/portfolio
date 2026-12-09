@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="页面不存在">
+  <section class="wrap flex min-h-[60vh] flex-col justify-center py-24">
+    <p class="eyebrow">404</p>
+    <h1 class="mt-4 font-display text-[clamp(2rem,6vw,3.5rem)] font-semibold tracking-tightest text-ink">
+      这里没有东西。
+    </h1>
+    <p class="mt-4 max-w-md text-[0.9375rem] leading-relaxed text-muted">
+      链接可能过期了，或者这个页面还没写。
+    </p>
+    <div class="mt-8">
+      <a
+        href="/"
+        class="inline-flex items-center gap-2 bg-ink px-5 py-2.5 text-[0.8125rem] font-medium text-paper no-underline transition-opacity hover:opacity-85"
+      >
+        回首页
+      </a>
+    </div>
+  </section>
+</BaseLayout>

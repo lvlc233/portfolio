@@ -1,0 +1,40 @@
+---
+import SectionHeader from './SectionHeader.astro';
+import { researchDirections } from '../data/site';
+---
+
+<section id="thinking" class="wrap scroll-mt-20 py-16 sm:py-20">
+  <SectionHeader
+    index="02"
+    label="Thinking"
+    title="几个还在想的问题"
+    lead="不写成结论，写成正在收敛的方向。有对应的做法就指到那个项目里。"
+  />
+
+  <div class="mt-10 grid gap-px border border-line bg-line sm:grid-cols-3">
+    {
+      researchDirections.map((item, i) => (
+        <article class="flex flex-col gap-3 bg-paper p-6 sm:p-7">
+          <span class="font-display text-[0.6875rem] font-semibold tracking-[0.18em] text-muted tabular-nums">
+            {String(i + 1).padStart(2, '0')}
+          </span>
+          <h3 class="font-display text-[1.0625rem] font-semibold leading-snug tracking-tightest text-ink">
+            {item.title}
+          </h3>
+          <p class="text-[0.875rem] leading-[1.8] text-muted">{item.body}</p>
+          {item.link && (
+            <a
+              href={item.link}
+              class="mt-auto inline-flex items-center gap-1.5 pt-2 text-[0.75rem] text-ink no-underline hover:text-accent"
+            >
+              {item.linkLabel}
+              <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          )}
+        </article>
+      ))
+    }
+  </div>
+</section>

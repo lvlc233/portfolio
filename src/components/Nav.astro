@@ -1,0 +1,34 @@
+---
+import { site } from '../data/site';
+---
+
+<header class="sticky top-0 z-50 border-b border-line bg-paper/85 backdrop-blur-md">
+  <div class="wrap flex h-16 items-center justify-between">
+    <a href="/" class="group flex items-baseline gap-2.5 no-underline">
+      <span class="font-display text-[0.9375rem] font-semibold tracking-tightest text-ink">
+        {site.name}
+      </span>
+      <span class="hidden text-[0.625rem] tracking-[0.22em] text-muted sm:inline">
+        {site.latin}
+      </span>
+    </a>
+
+    <nav aria-label="主导航" class="flex items-center gap-6 sm:gap-8">
+      <a href="/#works" class="hidden text-[0.8125rem] text-muted no-underline transition-colors hover:text-ink sm:inline">
+        作品
+      </a>
+      <a href="/#thinking" class="hidden text-[0.8125rem] text-muted no-underline transition-colors hover:text-ink sm:inline">
+        思考
+      </a>
+      <a href="/#about" class="hidden text-[0.8125rem] text-muted no-underline transition-colors hover:text-ink sm:inline">
+        关于
+      </a>
+      <a
+        href={`mailto:${site.email}`}
+        class="inline-flex items-center gap-1.5 border border-line px-3.5 py-1.5 text-[0.8125rem] text-ink no-underline transition-colors hover:border-ink hover:bg-ink hover:text-paper"
+      >
+        联系
+      </a>
+    </nav>
+  </div>
+</header>

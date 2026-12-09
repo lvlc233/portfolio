@@ -1,0 +1,28 @@
+---
+import { site } from '../data/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-24 border-t border-line py-10">
+  <div class="wrap grid gap-6 sm:grid-cols-[1fr_auto] sm:items-end">
+    <div>
+      <p class="font-display text-lg font-semibold tracking-tightest text-ink">
+        {site.name}
+      </p>
+      <p class="mt-1 text-[0.8125rem] text-muted">
+        把模型能力做成能用的东西。
+      </p>
+    </div>
+    <div class="flex flex-col gap-1.5 text-[0.8125rem] text-muted sm:items-end">
+      <a href={`mailto:${site.email}`} class="text-ink no-underline hover:text-accent">
+        {site.email}
+      </a>
+      {site.github && (
+        <a href={site.github} class="no-underline hover:text-accent" rel="noopener">
+          GitHub
+        </a>
+      )}
+      <span>© {year} · Astro · Cloudflare Pages</span>
+    </div>
+  </div>
+</footer>
