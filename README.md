@@ -48,9 +48,21 @@ npm run preview    # 预览 dist
 ## 部署
 
 线上地址：**https://lxz-portfolio.pages.dev**
-Cloudflare Pages 项目名 `lxz-portfolio`，走 Direct Upload——构建产物从本机上传，不是 Cloudflare 从 GitHub 自己构建。
+Cloudflare Pages 项目 `lxz-portfolio` 已连上 GitHub 仓库 `lvlc233/portfolio`：**推 `main` 就自动构建发布**，构建命令 `npm run build`，输出 `dist`。
 
 ### 发布新内容
+
+```bash
+git add -A
+git commit -m "..."
+git push
+```
+
+推完一两分钟自动上线，不用碰 wrangler、不需要 token。改内容也可以只在本机预览：`npm run dev`。
+
+### 应急：手动传
+
+Git 连接之后 Cloudflare 可能拒绝 Direct Upload，这条命令只当兜底，能用就用、不能用就走上面的 push：
 
 ```powershell
 $env:CLOUDFLARE_API_TOKEN = "<token>"
@@ -58,17 +70,11 @@ $env:CLOUDFLARE_ACCOUNT_ID  = "<account id>"
 npm run deploy
 ```
 
-`npm run deploy` 就是 `astro build` + `wrangler pages deploy dist --project-name lxz-portfolio --branch main`。用 `wrangler login` 走浏览器授权也行，但本机没有浏览器，用 token 更省事。
-
-### 让 push 自动部署
-
-Cloudflare Pages 项目 → Settings → Build & deployments → 连上 GitHub 仓库，构建命令 `npm run build`，输出目录 `dist`，主分支 `main`。连上之后就不用再手动传了，Direct Upload 可以被它取代。
-
 ### 自定义域名
 
 1. 在 Cloudflare 里给域名加 DNS 记录（CNAME 指向 `lxz-portfolio.pages.dev`）。
 2. Pages 项目 → Custom domains → Set up a domain。
-3. 把完整地址填进控制台的 `siteUrl`，再 `npm run deploy`。
+3. 把完整地址填进控制台的 `siteUrl`，提交推送，等自动构建。
 
 ### GitHub Pages（备选）
 
