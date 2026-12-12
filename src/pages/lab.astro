@@ -1,5 +1,6 @@
 ﻿---
 import Base from '../layouts/Base.astro';
+import PackHubWordmarkDemo from '../components/PackHubWordmarkDemo.astro';
 import { workBySlug } from '../data/works';
 
 const work = workBySlug('frontend-effects')!;
@@ -83,6 +84,32 @@ const letters = ['它', '凭', '什', '么', '长', '这', '样'];
       <p class="body-muted mt-4 max-w-[38em]">
         填充宽度由元素在视口里的进度决定，写到 CSS 变量里、每帧只改一个数；到 90% 停住，不把最后一个字卡在半空。
       </p>
+    </section>
+
+    <!-- 04 PackHub 字标与物理拉链 -->
+    <section class="wrap mt-20" id="packhub">
+      <div class="mono flex items-baseline justify-between border-t border-line pt-4">
+        <p>04 — 字标与物理拉链</p>
+        <p>定制字骨 · Y 字形拉链 · 双面 3D 翻牌 · 重力颠球</p>
+      </div>
+      <div class="mt-8">
+        <PackHubWordmarkDemo />
+      </div>
+      <div class="mt-6 grid gap-6 sm:grid-cols-2">
+        <div class="grid gap-3">
+          <p class="mono">交互过程与取舍</p>
+          <p class="body-muted">
+            经历五轮打回重构：先告别通用苹果模板，用定制几何字骨做出自己性格；把“跑马灯虚线”换成拉头身后真正张开的 Y 字形齿牙；放弃把字母炸碎成 34 片导致的破碎感，收敛为 7 枚无缝双面 3D 活字翻牌；最后给 <code>u</code> 槽加上由 rAF 重力积分驱动的小包裹抛物线，支持连续颠球而不重置动画。
+          </p>
+        </div>
+        <div class="grid gap-3">
+          <p class="mono">生产提示词沉淀</p>
+          <pre class="overflow-x-auto border border-line bg-surface p-3.5 text-[0.75rem] leading-relaxed text-muted">用苹果级工艺严谨度打磨，但不套用苹果模板；
+形态与体验优先，不在 px 参数上内耗；
+零心理负担（静止态自足，彩蛋奖励好奇）；
+动效走连续重力积分，不做机械重播假动画。</pre>
+        </div>
+      </div>
     </section>
 
     <section class="wrap mt-20 mb-4">
